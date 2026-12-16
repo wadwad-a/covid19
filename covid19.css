@@ -1,0 +1,10 @@
+#covidChart, p {
+    width: 45vw !important;
+    height: auto !important;
+    border-radius: 20px;
+    padding: 1vw;
+    background-color: rgb(240, 248, 255);
+    margin: 1vw 0;
+    text-align: center;
+    border: 2px solid rgb(32, 32, 128);
+}
