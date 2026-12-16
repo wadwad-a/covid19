@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>COVID-19 Cases</title>
 
+	<!-- Link all stylesheets, javascript files, and fonts -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" 
             integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link href="covid19.css" rel="stylesheet">
@@ -22,14 +23,17 @@
 </head>
 
 <body>
+	<!-- Chart display -->
 	<div class="d-flex justify-content-center">
 		<canvas id="covidChart"></canvas>
 	</div>
+	<!-- Average of positive cases display -->
 	<div class="d-flex justify-content-center">
 		<p id="averagePositive">
 			<strong>Average of Positive Cases:</strong>
 		</p>
 	</div>
+	<!-- Average of currently hospitalized display -->
 	<div class="d-flex justify-content-center">
 		<p id="averageHospitalized">
 			<strong>Average of Currently Hospitalized:</strong>

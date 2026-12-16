@@ -2,6 +2,7 @@
    Populate HTML by dynamically adding rows
  */
 
+// Define Nunito font
 Chart.defaults.font.family = 'Nunito';
 
 async function getData() {
@@ -9,9 +10,9 @@ async function getData() {
   	const state = [];
   	const positive = [];
 
+	// Initialize variables for calculating average cases and average hospitalized
   	let positiveSum = 0;
 	let hospitalizedSum = 0;
-	let hospitalCounter = 0;
 
   	const data = await fetch('covid19.json')  // Fetch data
 		.then(data => data.json())              // Convert response to a JS object
@@ -24,24 +25,27 @@ async function getData() {
 				positive.push(data[i].positive)
 				console.log(state[i], positive[i])
 
+				// if the hospitalizedCurrently value is not null, add it to the sum
 				if (data[i].hospitalizedCurrently !== null) {
 					hospitalizedSum += data[i].hospitalizedCurrently;
-					hospitalCounter++;
 				}
+				// add the positive value to the sum
 				positiveSum += data[i].positive;
 
 			}
 
+			// calcualte averages
 			let averagePositive = positiveSum / data.length;
 			let averageHospitalized = hospitalizedSum / data.length;
 
+			// write the rounded averages on the site
 			document.getElementById("averagePositive").innerHTML = `Average of Positive Cases: ${Math.round(averagePositive)}`;
-
 			document.getElementById("averageHospitalized").innerHTML = `Average of Currently Hospitalized: ${Math.round(averageHospitalized)}`;
 
-
+			// get the chart canvas element
 			const ctx = document.getElementById('covidChart');
 
+			// define the chart
 			new Chart(ctx, {
 				type: 'line',
 				data: {
@@ -82,8 +86,26 @@ async function getData() {
 						family: 'Nunito'
 					},
 					scales: {
+						x: {
+							title: {
+								display: true,
+								text: 'State/Territory',
+								font: {
+									size: 16,
+									weight: 'bold'
+								}
+							}
+						},
 						y: {
-							beginAtZero: true
+							beginAtZero: true,
+							title: {
+								display: true,
+								text: 'Number of Positive Cases',
+								font: {
+									size: 16,
+									weight: 'bold'
+								}
+							}
 						}
 					},
 					layout: {
